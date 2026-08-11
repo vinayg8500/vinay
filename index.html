@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vinay — Business Intelligence & Data Analytics Professional and Data Analytics Trainer." />
+  <title>Vinay | BI & Data Analytics Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #f5f3ee;
+  --surface: #fffdf8;
+  --ink: #11120f;
+  --muted: #66665f;
+  --line: #d9d7cf;
+  --accent: #c8ff45;
+  --dark: #11130f;
+  --dark2: #191c17;
+  --white: #f8f8f2;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --display: "Space Grotesk", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--bg); font-family: var(--sans); line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+.container { width: min(1160px, calc(100% - 40px)); margin: auto; }
+
+.site-header { position: fixed; top: 0; width: 100%; z-index: 50; backdrop-filter: blur(16px); background: rgba(245,243,238,.86); border-bottom: 1px solid rgba(0,0,0,.06); }
+.nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.15rem; display: flex; gap: 10px; align-items: center; }
+.brand span { display: grid; place-items: center; width: 34px; height: 34px; background: var(--ink); color: var(--accent); border-radius: 50%; }
+.nav-links { display: flex; gap: 26px; font-size: .88rem; font-weight: 600; }
+.nav-links a { opacity: .72; transition: .25s; }
+.nav-links a:hover { opacity: 1; }
+.menu-toggle { display: none; background: none; border: 0; font-size: 1.5rem; }
+
+.hero { padding: 150px 0 90px; min-height: 800px; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 70px; align-items: center; }
+.eyebrow { letter-spacing: .18em; font-size: .72rem; font-weight: 700; margin: 0 0 18px; color: #6d7064; }
+.hero h1 { font: 600 clamp(3.4rem, 6.2vw, 6.4rem)/.92 var(--display); letter-spacing: -.065em; margin: 0; max-width: 800px; }
+.hero h1 span { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.06em; }
+.hero-text { max-width: 620px; color: var(--muted); font-size: 1.08rem; margin: 28px 0; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 14px; padding: 14px 20px; border: 1px solid var(--ink); border-radius: 100px; font-weight: 700; font-size: .9rem; transition: transform .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--ink); color: var(--white); }
+.btn.primary span { color: var(--accent); }
+.btn.secondary { background: transparent; }
+.hero-meta { display: flex; gap: 42px; margin-top: 55px; padding-top: 24px; border-top: 1px solid var(--line); }
+.hero-meta div { display: grid; gap: 2px; }
+.hero-meta strong { font: 700 1.8rem var(--display); }
+.hero-meta span { color: var(--muted); font-size: .74rem; }
+
+.hero-visual { position: relative; min-height: 500px; display: grid; place-items: center; }
+.dashboard-window { width: min(500px, 100%); background: var(--dark); border: 1px solid #30342c; border-radius: 20px; box-shadow: 0 35px 90px rgba(0,0,0,.18); transform: rotate(2deg); }
+.window-top { height: 45px; display: flex; align-items: center; gap: 6px; padding: 0 18px; border-bottom: 1px solid #30342c; color: #777b70; }
+.window-top span { width: 8px; height: 8px; border-radius: 50%; background: #555950; }
+.window-top small { margin-left: auto; font-size: .6rem; }
+.mini-dashboard { padding: 26px; color: var(--white); }
+.mini-title { font-size: .72rem; letter-spacing: .12em; color: #a7aa9e; margin-bottom: 20px; }
+.kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.kpi { background: #20241e; padding: 18px; border-radius: 10px; }
+.kpi small { color: #8b9084; font-size: .55rem; display: block; }
+.kpi b { color: var(--accent); font-size: .75rem; }
+.kpi strong { display: block; font: 600 1.5rem var(--display); }
+.chart { height: 210px; margin-top: 18px; padding: 20px; background: #1a1d18; border-radius: 10px; display: flex; align-items: end; }
+.bars { height: 100%; width: 100%; display: flex; align-items: end; gap: 9px; border-bottom: 1px solid #41463b; }
+.bars i { display: block; flex: 1; background: var(--accent); opacity: .82; border-radius: 4px 4px 0 0; }
+.chart-labels { display: flex; justify-content: space-between; color: #6f7469; font-size: .5rem; padding: 8px 5px 0; }
+.floating-tag { position: absolute; background: var(--accent); color: var(--ink); font: 700 .68rem var(--display); padding: 9px 12px; border-radius: 5px; box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+.tag-one { top: 11%; right: 0; transform: rotate(7deg); }
+.tag-two { bottom: 15%; left: 2%; transform: rotate(-7deg); }
+.tag-three { top: 43%; right: -3%; transform: rotate(3deg); }
+
+.section { padding: 120px 0; }
+.section-heading { max-width: 800px; margin-bottom: 55px; }
+.section-heading h2 { font: 600 clamp(2.5rem, 4.5vw, 4.8rem)/.98 var(--display); letter-spacing: -.055em; margin: 0; }
+.section-heading h2 em { font-family: var(--serif); font-weight: 400; }
+.section-lead { color: var(--muted); max-width: 650px; margin-top: 24px; font-size: 1.05rem; }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.about-copy { font-size: 1.25rem; line-height: 1.7; max-width: 590px; }
+.about-copy p + p { margin-top: 28px; }
+.principles { border-top: 1px solid var(--line); }
+.principle { display: grid; grid-template-columns: 45px 1fr; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.principle > span { color: #8a8a81; font-size: .75rem; font-weight: 700; }
+.principle b { font-family: var(--display); }
+.principle p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+
+.dark-section { background: var(--dark); color: var(--white); }
+.dark-section .eyebrow { color: #8f9588; }
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #353930; border: 1px solid #353930; }
+.skill-card { background: var(--dark); padding: 32px; min-height: 235px; }
+.skill-icon { display: inline-grid; place-items: center; width: 42px; height: 42px; border: 1px solid #545a4e; border-radius: 50%; color: var(--accent); font: 700 .72rem var(--display); margin-bottom: 45px; }
+.skill-card h3 { font: 600 1.15rem var(--display); margin: 0 0 8px; }
+.skill-card p { color: #969b91; font-size: .86rem; min-height: 52px; }
+.skill-bar { height: 3px; background: #30342d; margin-top: 25px; }
+.skill-bar i { display: block; height: 100%; background: var(--accent); }
+
+.project-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; align-items: start; }
+.project-card { border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+.project-top { display: flex; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--line); font-size: .66rem; font-weight: 700; letter-spacing: .1em; }
+.project-number { color: #92938b; }
+.project-type { color: #676961; }
+.project-visual { min-height: 265px; display: grid; place-items: center; padding: 35px; overflow: hidden; }
+.marketing { background: #e9eee0; }
+.sales { background: #e4e7df; }
+.mock-ui { width: 100%; max-width: 530px; background: #11140f; color: white; padding: 22px; border-radius: 10px; box-shadow: 0 20px 40px rgba(0,0,0,.12); }
+.mock-head { font-size: .6rem; letter-spacing: .12em; color: #999e91; }
+.mock-kpis { display: flex; gap: 15px; margin: 22px 0; }
+.mock-kpis b { font: 600 1.4rem var(--display); flex: 1; }
+.mock-kpis small { display: block; font: 500 .48rem var(--sans); color: #8e9387; margin-top: 3px; }
+.mock-line { height: 100px; display: flex; align-items: end; gap: 8px; border-bottom: 1px solid #3c4137; }
+.mock-line i { flex: 1; background: var(--accent); border-radius: 4px 4px 0 0; }
+.mock-line i:nth-child(1){height:35%}.mock-line i:nth-child(2){height:48%}.mock-line i:nth-child(3){height:42%}.mock-line i:nth-child(4){height:70%}.mock-line i:nth-child(5){height:62%}.mock-line i:nth-child(6){height:87%}
+.sales-chart { width: 82%; height: 170px; display: flex; align-items: end; gap: 13px; border-bottom: 2px solid #171914; }
+.sales-chart span { flex: 1; background: #1a1d18; border-radius: 4px 4px 0 0; }
+.sales-chart span:nth-child(1){height:42%}.sales-chart span:nth-child(2){height:52%}.sales-chart span:nth-child(3){height:47%}.sales-chart span:nth-child(4){height:72%}.sales-chart span:nth-child(5){height:68%}.sales-chart span:nth-child(6){height:90%}
+.sales-caption { margin-top: 15px; font: 700 .65rem var(--display); letter-spacing: .1em; }
+.sales-caption b { margin: 0 8px; color: #777a70; }
+.project-content { padding: 30px; }
+.project-content h3 { font: 600 1.65rem var(--display); letter-spacing: -.03em; margin: 0 0 10px; }
+.project-content > p { color: var(--muted); margin: 0 0 20px; font-size: .92rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.tags span { border: 1px solid var(--line); padding: 6px 9px; font-size: .64rem; border-radius: 100px; font-weight: 700; }
+.project-details { margin-top: 24px; border-top: 1px solid var(--line); }
+.project-details div { padding: 12px 0; display: grid; grid-template-columns: 75px 1fr; gap: 10px; border-bottom: 1px solid var(--line); font-size: .78rem; }
+.project-details b { font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; }
+.project-details span { color: var(--muted); }
+
+.ai-section { background: var(--accent); }
+.ai-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; }
+.ai-section .eyebrow { color: #4f5c35; }
+.ai-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(0,0,0,.18); }
+.ai-cards > div { background: var(--accent); padding: 28px; min-height: 190px; border: 0; }
+.ai-cards span { font-size: .68rem; font-weight: 700; color: #59633f; }
+.ai-cards h3 { font: 600 1.1rem var(--display); margin: 30px 0 6px; }
+.ai-cards p { font-size: .83rem; margin: 0; color: #4e5540; }
+
+.teaching-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }
+.teaching-copy > p:not(.eyebrow) { color: var(--muted); max-width: 530px; }
+.teaching-stats { display: flex; gap: 45px; margin-top: 45px; }
+.teaching-stats div { display: grid; }
+.teaching-stats strong { font: 600 3rem var(--display); }
+.teaching-stats span { color: var(--muted); font-size: .75rem; }
+.course-list { border-top: 1px solid var(--line); }
+.course-list div { display: flex; align-items: center; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.course-list span { width: 30px; color: #8a8b83; font-size: .65rem; }
+.course-list b { font: 600 .95rem var(--display); }
+
+.timeline { max-width: 980px; }
+.timeline-item { display: grid; grid-template-columns: 180px 1fr; border-top: 1px solid #34382f; padding: 45px 0; gap: 40px; }
+.timeline-year { color: var(--accent); font: 700 .7rem var(--display); letter-spacing: .12em; }
+.role-label { color: #8d9386; font-size: .68rem; letter-spacing: .14em; font-weight: 700; }
+.timeline-content h3 { font: 600 2rem var(--display); margin: 8px 0 0; }
+.muted { color: #8e9389; }
+.timeline-content ul { margin: 25px 0 0; padding-left: 18px; color: #b1b5ad; }
+.timeline-content li { margin: 8px 0; }
+
+.impact-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.impact-card { padding: 30px 24px; border-right: 1px solid var(--line); }
+.impact-card:last-child { border-right: 0; }
+.impact-card strong { color: #888a82; font-size: .7rem; }
+.impact-card h3 { font: 600 1.15rem var(--display); margin: 45px 0 10px; }
+.impact-card p { color: var(--muted); font-size: .83rem; }
+
+.contact-section { background: var(--dark); color: var(--white); padding: 130px 0; }
+.contact-inner { text-align: center; }
+.contact-inner .eyebrow { color: #8f9588; }
+.contact-inner h2 { font: 600 clamp(2.7rem, 5vw, 5.3rem)/.98 var(--display); letter-spacing: -.06em; margin: 0 auto 25px; }
+.contact-inner h2 em { font-family: var(--serif); font-weight: 400; }
+.contact-note { color: #898f83; font-size: .85rem; }
+.contact-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 38px; }
+.contact-links a { border: 1px solid #41463c; padding: 13px 18px; border-radius: 100px; font-size: .82rem; transition: .2s; }
+.contact-links a:hover { border-color: var(--accent); color: var(--accent); }
+
+footer { background: #0b0d0a; color: #777d71; font-size: .7rem; }
+.footer-inner { min-height: 65px; display: flex; align-items: center; justify-content: space-between; }
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .hero-grid, .about-grid, .ai-grid, .teaching-grid { grid-template-columns: 1fr; gap: 55px; }
+  .hero { padding-top: 125px; }
+  .hero-visual { min-height: 430px; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .project-grid { grid-template-columns: 1fr; }
+  .impact-grid { grid-template-columns: 1fr 1fr; }
+  .impact-card:nth-child(2) { border-right: 0; }
+  .impact-card:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .ai-grid { gap: 30px; }
+}
+
+@media (max-width: 650px) {
+  .container { width: min(100% - 28px, 1160px); }
+  .nav-links { display: none; position: absolute; top: 74px; left: 0; width: 100%; padding: 20px; background: var(--bg); border-bottom: 1px solid var(--line); flex-direction: column; }
+  .nav-links.open { display: flex; }
+  .menu-toggle { display: block; }
+  .hero h1 { font-size: 3.25rem; }
+  .hero-meta { gap: 18px; flex-wrap: wrap; }
+  .hero-meta strong { font-size: 1.5rem; }
+  .hero-visual { min-height: 350px; }
+  .floating-tag { display: none; }
+  .section { padding: 85px 0; }
+  .skills-grid, .ai-cards { grid-template-columns: 1fr; }
+  .skill-card { min-height: auto; }
+  .project-visual { min-height: 220px; padding: 20px; }
+  .timeline-item { grid-template-columns: 1fr; gap: 12px; }
+  .impact-grid { grid-template-columns: 1fr; }
+  .impact-card { border-right: 0; border-bottom: 1px solid var(--line); }
+  .impact-card:last-child { border-bottom: 0; }
+  .footer-inner { padding: 15px 0; flex-direction: column; gap: 5px; text-align: center; }
+}
+
+
+/* ===== Teaching-first enhancements ===== */
+.teaching-nav {
+  position: relative;
+  color: #20231a !important;
+  font-weight: 800 !important;
+}
+.teaching-nav span {
+  color: #6e871d;
+  font-size: .65rem;
+  vertical-align: top;
+}
+.teaching-cta {
+  border-color: #657d1d;
+  background: #eef8c9;
+}
+.teaching-cta span { color: #657d1d; }
+
+.teaching-highlight {
+  background: var(--accent);
+  padding: 22px 0;
+  border-top: 1px solid #a8c92f;
+  border-bottom: 1px solid #a8c92f;
+}
+.teaching-highlight-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 28px;
+  align-items: center;
+}
+.teaching-badge {
+  background: var(--dark);
+  color: var(--accent);
+  padding: 10px 12px;
+  font: 800 .62rem var(--display);
+  letter-spacing: .12em;
+  border-radius: 4px;
+}
+.teaching-highlight .eyebrow {
+  color: #59643c;
+  margin-bottom: 5px;
+}
+.teaching-highlight h2 {
+  font: 600 clamp(1.5rem, 2.6vw, 2.3rem)/1.05 var(--display);
+  letter-spacing: -.04em;
+  margin: 0;
+}
+.teaching-highlight h2 em {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+.teaching-highlight p:not(.eyebrow) {
+  color: #4d543e;
+  margin: 7px 0 0;
+  max-width: 720px;
+  font-size: .88rem;
+}
+.highlight-btn {
+  background: var(--dark);
+  color: var(--white);
+  padding: 13px 17px;
+  border-radius: 100px;
+  font-size: .75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform .2s, color .2s;
+}
+.highlight-btn:hover {
+  transform: translateY(-2px);
+  color: var(--accent);
+}
+
+.teaching-section {
+  position: relative;
+}
+.teaching-section::before {
+  content: "TEACH";
+  position: absolute;
+  right: 0;
+  top: 70px;
+  font: 800 clamp(5rem, 12vw, 12rem)/.8 var(--display);
+  color: rgba(0,0,0,.035);
+  letter-spacing: -.08em;
+  pointer-events: none;
+}
+.teaching-copy {
+  position: relative;
+  z-index: 1;
+}
+.teaching-copy h2 {
+  max-width: 650px;
+}
+.teaching-copy > p:not(.eyebrow) {
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+.teaching-stats strong {
+  color: #607719;
+}
+.course-list {
+  position: relative;
+  z-index: 1;
+  background: rgba(255,253,248,.72);
+  padding: 4px 18px;
+  border: 1px solid var(--line);
+}
+.course-list div {
+  transition: padding-left .2s, background .2s;
+}
+.course-list div:hover {
+  padding-left: 10px;
+  background: #f0f5dc;
+}
+.course-list b {
+  font-size: 1rem;
+}
+.email-link {
+  background: var(--accent);
+  color: var(--dark) !important;
+  border-color: var(--accent) !important;
+  font-weight: 800 !important;
+}
+
+@media (max-width: 900px) {
+  .teaching-highlight-inner {
+    grid-template-columns: auto 1fr;
+  }
+  .highlight-btn {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+@media (max-width: 650px) {
+  .teaching-highlight-inner {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .highlight-btn {
+    grid-column: auto;
+    justify-self: start;
+  }
+  .teaching-section::before {
+    top: 90px;
+    font-size: 5rem;
+  }
+}
+
+
+/* ===== 300+ Students Teaching Impact ===== */
+.teaching-achievement-strip {
+  background: var(--dark);
+  color: var(--white);
+  border-top: 1px solid #30352d;
+  border-bottom: 1px solid #30352d;
+  padding: 30px 0;
+}
+.achievement-inner {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr auto;
+  align-items: center;
+  gap: 35px;
+}
+.achievement-main {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+.achievement-icon {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  flex: 0 0 45px;
+  border: 1px solid #50584a;
+  border-radius: 50%;
+  color: var(--accent);
+}
+.achievement-kicker {
+  color: #91988a;
+  font: 700 .62rem var(--display);
+  letter-spacing: .16em;
+  margin: 0 0 4px;
+}
+.achievement-main h2 {
+  margin: 0;
+  font: 500 clamp(1.25rem, 2vw, 1.75rem)/1.1 var(--display);
+  letter-spacing: -.035em;
+}
+.achievement-main h2 strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+.achievement-copy p {
+  margin: 0;
+  color: #a5aa9f;
+  font-size: .83rem;
+  line-height: 1.55;
+}
+.achievement-link {
+  color: var(--accent);
+  border-bottom: 1px solid #64752c;
+  padding-bottom: 4px;
+  white-space: nowrap;
+  font-size: .73rem;
+  font-weight: 700;
+}
+.learner-impact {
+  margin: -20px 0 45px;
+  padding: 28px 30px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 25px;
+  align-items: center;
+  background: #eef5d7;
+  border: 1px solid #d5dfb7;
+  position: relative;
+  z-index: 2;
+}
+.learner-impact-number {
+  font: 700 clamp(3rem, 6vw, 5.3rem)/.8 var(--display);
+  letter-spacing: -.07em;
+  color: #617719;
+}
+.learner-impact-number span {
+  color: #8ba832;
+}
+.learner-impact .eyebrow {
+  color: #657145;
+  margin-bottom: 5px;
+}
+.learner-impact h3 {
+  margin: 0;
+  font: 600 1.3rem var(--display);
+}
+.learner-impact p:last-child {
+  margin: 6px 0 0;
+  color: #5c634d;
+  max-width: 700px;
+  font-size: .84rem;
+}
+.teaching-stats {
+  flex-wrap: wrap;
+}
+.teaching-stats div {
+  min-width: 90px;
+}
+.teaching-stats strong {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+@media (max-width: 900px) {
+  .achievement-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .achievement-link {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+@media (max-width: 650px) {
+  .achievement-inner {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .achievement-link {
+    grid-column: auto;
+  }
+  .learner-impact {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: -10px;
+  }
+}
+
+
+/* ===== AI + Analytics Portfolio Layer ===== */
+.ai-analytics-section {
+  background: #eef2e5;
+}
+.ai-analytics-section .eyebrow {
+  color: #657145;
+}
+.ai-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #cfd5c4;
+  border: 1px solid #cfd5c4;
+}
+.ai-profile-card {
+  position: relative;
+  background: #f8faf2;
+  min-height: 300px;
+  padding: 28px;
+  overflow: hidden;
+}
+.ai-profile-card::after {
+  content: "AI";
+  position: absolute;
+  right: -12px;
+  bottom: -35px;
+  font: 800 7rem var(--display);
+  color: rgba(97,119,25,.055);
+  letter-spacing: -.08em;
+}
+.ai-number {
+  color: #778060;
+  font: 700 .65rem var(--display);
+}
+.ai-symbol {
+  width: 42px;
+  height: 42px;
+  margin-top: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #bdc7a9;
+  color: #617719;
+  border-radius: 50%;
+  font-size: 1rem;
+}
+.ai-profile-card h3 {
+  position: relative;
+  z-index: 1;
+  font: 600 1.18rem var(--display);
+  margin: 25px 0 9px;
+}
+.ai-profile-card p {
+  position: relative;
+  z-index: 1;
+  color: #626956;
+  font-size: .84rem;
+  line-height: 1.65;
+  max-width: 360px;
+}
+.ai-workflow {
+  margin-top: 30px;
+  padding: 24px;
+  background: var(--dark);
+  color: var(--white);
+}
+.workflow-label {
+  color: #8d9487;
+  font: 700 .62rem var(--display);
+  letter-spacing: .15em;
+  margin-bottom: 20px;
+}
+.workflow-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.workflow-steps span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .72rem;
+  font-weight: 600;
+}
+.workflow-steps b {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #4d5547;
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: .58rem;
+}
+.workflow-steps i {
+  color: #596052;
+  font-style: normal;
+}
+.impact-grid {
+  grid-template-columns: repeat(5, 1fr);
+}
+.impact-card:nth-child(5) {
+  border-right: 0;
+}
+@media (max-width: 1000px) {
+  .ai-profile-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .impact-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .impact-card:nth-child(5) {
+    grid-column: 1 / -1;
+    border-right: 0;
+  }
+}
+@media (max-width: 650px) {
+  .ai-profile-grid {
+    grid-template-columns: 1fr;
+  }
+  .workflow-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .workflow-steps i {
+    display: none;
+  }
+  .impact-grid {
+    grid-template-columns: 1fr;
+  }
+  .impact-card:nth-child(5) {
+    grid-column: auto;
+  }
+}
+
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="#home"><span>V</span> Vinay</a>
+      <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#ai-analytics">AI + Analytics</a>
+        <a class="teaching-nav" href="#teaching">Teaching <span>★</span></a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-grid container">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">BUSINESS INTELLIGENCE • DATA ANALYTICS • AI-ASSISTED ANALYTICS • TRAINING</p>
+          <h1>Turning business data into <span>clear decisions.</span></h1>
+          <p class="hero-text">
+            Business Intelligence and Data Analytics professional with approximately 5 years of experience
+            designing dashboards, analyzing business data, and delivering actionable insights.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects">Explore Projects <span>↗</span></a>
+            <a class="btn secondary teaching-cta" href="#teaching">Explore Teaching & Courses <span>★</span></a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>~5</strong><span>Years BI / Analytics</span></div>
+            <div><strong>5</strong><span>Years Training</span></div>
+            <div><strong>300+</strong><span>Students Taught</span></div>
+            <div><strong>8+</strong><span>Core BI Tools & Skills</span></div>
+            <div><strong>AI</strong><span>Modern Analytics Workflow</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="dashboard-window">
+            <div class="window-top"><span></span><span></span><span></span><small>analytics_dashboard.pbix</small></div>
+            <div class="mini-dashboard">
+              <div class="mini-title">BUSINESS PERFORMANCE</div>
+              <div class="kpi-row">
+                <div class="kpi"><small>REVENUE</small><b>↗</b><strong>+24.8%</strong></div>
+                <div class="kpi"><small>GROWTH</small><b>↗</b><strong>+18.2%</strong></div>
+              </div>
+              <div class="chart">
+                <div class="bars"><i style="height:34%"></i><i style="height:49%"></i><i style="height:42%"></i><i style="height:68%"></i><i style="height:59%"></i><i style="height:81%"></i><i style="height:92%"></i></div>
+              </div>
+              <div class="chart-labels"><span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span><span>JUL</span></div>
+            </div>
+          </div>
+          <div class="floating-tag tag-one">POWER BI</div>
+          <div class="floating-tag tag-two">SQL</div>
+          <div class="floating-tag tag-three">INSIGHTS</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <div class="section-heading reveal">
+        <p class="eyebrow">01 / ABOUT</p>
+        <h2>Analytics with a <em>business-first</em> mindset.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>
+            I work across Business Intelligence and Data Analytics, building interactive reports,
+            KPI dashboards and business reporting solutions using Power BI, Qlik Sense, QlikView,
+            Looker Studio, SQL and Microsoft Excel.
+          </p>
+          <p>
+            My project experience includes Digital Marketing Analytics, Sales Analytics, Audience Analytics
+            and Business Reporting. I focus on data extraction, transformation, visualization, KPI reporting,
+            validation and stakeholder communication.
+          </p>
+        </div>
+        <div class="principles reveal">
+          <div class="principle"><span>01</span><div><b>Extract</b><p>Bring together relevant business data and reporting requirements.</p></div></div>
+          <div class="principle"><span>02</span><div><b>Transform</b><p>Clean, validate and structure data for reliable analysis.</p></div></div>
+          <div class="principle"><span>03</span><div><b>Visualize</b><p>Turn KPIs and trends into interactive, decision-ready dashboards.</p></div></div>
+          <div class="principle"><span>04</span><div><b>Communicate</b><p>Translate analysis into actionable insights for stakeholders and learners.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section dark-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">02 / TOOLKIT</p>
+          <h2>The tools behind the <em>insights.</em></h2>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card reveal"><span class="skill-icon">BI</span><h3>Business Intelligence</h3><p>Power BI, Qlik Sense, QlikView, Looker Studio</p><div class="skill-bar"><i style="width:92%"></i></div></article>
+          <article class="skill-card reveal"><span class="skill-icon">SQL</span><h3>Data & SQL</h3><p>Data extraction, transformation and business data analysis</p><div class="skill-bar"><i style="width:88%"></i></div></article>
+          <article class="skill-card reveal"><span class="skill-icon">EX</span><h3>Excel & Power Query</h3><p>Advanced Excel, Power Query, Pivot Tables, charts and validation</p><div class="skill-bar"><i style="width:90%"></i></div></article>
+          <article class="skill-card reveal"><span class="skill-icon">DV</span><h3>Analytics & Reporting</h3><p>KPI dashboards, data visualization, business reporting and automation</p><div class="skill-bar"><i style="width:94%"></i></div></article>
+          <article class="skill-card reveal"><span class="skill-icon">DM</span><h3>Domain Expertise</h3><p>Digital Marketing, Sales, Audience and Customer Analytics</p><div class="skill-bar"><i style="width:86%"></i></div></article>
+          <article class="skill-card reveal"><span class="skill-icon">CX</span><h3>Business Skills</h3><p>Requirement gathering, stakeholder management, communication and mentoring</p><div class="skill-bar"><i style="width:91%"></i></div></article>
+        <article class="skill-card reveal"><span class="skill-icon">AI</span><h3>AI-Assisted Analytics</h3><p>AI-supported dashboard ideation, SQL assistance, insight generation, documentation and analytics learning workflows</p><div class="skill-bar"><i style="width:82%"></i></div></article></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section container">
+      <div class="section-heading reveal">
+        <p class="eyebrow">03 / SELECTED WORK</p>
+        <h2>Dashboards built to answer <em>real questions.</em></h2>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card featured reveal">
+          <div class="project-top"><span class="project-number">01</span><span class="project-type">MARKETING ANALYTICS</span></div>
+          <div class="project-visual marketing">
+            <div class="mock-ui">
+              <div class="mock-head">CAMPAIGN PERFORMANCE</div>
+              <div class="mock-kpis"><b>1.28M<br><small>IMPRESSIONS</small></b><b>4.8%<br><small>CTR</small></b><b>3.2x<br><small>ROI</small></b></div>
+              <div class="mock-line"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3>Digital Marketing Performance Dashboard</h3>
+            <p>Interactive dashboard designed to monitor digital marketing campaign performance and audience engagement.</p>
+            <div class="tags"><span>Power BI</span><span>Looker Studio</span><span>SQL</span><span>Excel</span></div>
+            <div class="project-details">
+              <div><b>Focus</b><span>Campaign performance</span></div>
+              <div><b>Metrics</b><span>Impressions • Clicks • CTR • CPC • Conversion • ROI</span></div>
+              <div><b>Outcome</b><span>Interactive KPIs, executive reporting and recurring report automation</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top"><span class="project-number">02</span><span class="project-type">SALES BI</span></div>
+          <div class="project-visual sales">
+            <div class="sales-chart"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="sales-caption">TARGET <b>VS</b> ACHIEVEMENT</div>
+          </div>
+          <div class="project-content">
+            <h3>Sales & Business Intelligence Dashboard</h3>
+            <p>Centralized BI dashboard for sales performance analysis and executive reporting.</p>
+            <div class="tags"><span>Power BI</span><span>Qlik Sense</span><span>SQL</span><span>Excel</span></div>
+            <div class="project-details">
+              <div><b>Metrics</b><span>Revenue • Growth • Product • Region • Target • Customers</span></div>
+              <div><b>Features</b><span>KPI scorecards, drill-through reports and monthly automation</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="ai" class="section ai-section">
+      <div class="container ai-grid">
+        <div class="section-heading reveal">
+          <p class="eyebrow">04 / MODERN ANALYTICS</p>
+          <h2>AI-assisted analytics, <em>without losing the business context.</em></h2>
+          <p class="section-lead">A portfolio area for demonstrating how AI can support dashboard creation, analysis and storytelling alongside core BI skills.</p>
+        </div>
+        <div class="ai-cards reveal">
+          <div><span>01</span><h3>Dashboard Ideation</h3><p>Use AI to accelerate KPI discovery, page structure and visualization ideas.</p></div>
+          <div><span>02</span><h3>Analysis Support</h3><p>Use AI to explore patterns, generate analytical questions and improve business storytelling.</p></div>
+          <div><span>03</span><h3>SQL & DAX Assistance</h3><p>Use AI as a development assistant while validating logic against business requirements.</p></div>
+          <div><span>04</span><h3>Learning Accelerator</h3><p>Bring AI into practical analytics teaching through real-world projects and guided exercises.</p></div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="teaching-achievement-strip">
+      <div class="container achievement-inner reveal">
+        <div class="achievement-main">
+          <span class="achievement-icon">✦</span>
+          <div>
+            <p class="achievement-kicker">TEACHING IMPACT</p>
+            <h2><strong>300+ students</strong> taught over <strong>5 years</strong>.</h2>
+          </div>
+        </div>
+        <div class="achievement-copy">
+          <p>Helping students and professionals build practical skills in Power BI, SQL, Excel, Qlik, Looker Studio and Business Intelligence through hands-on learning.</p>
+        </div>
+        <a href="#teaching" class="achievement-link">See Teaching Experience ↓</a>
+      </div>
+    </section>
+
+    <section class="teaching-highlight">
+      <div class="container teaching-highlight-inner reveal">
+        <div class="teaching-badge">FEATURED</div>
+        <div>
+          <p class="eyebrow">YOUR NEXT STEP IN ANALYTICS</p>
+          <h2>Learn Analytics by building <em>real dashboards.</em></h2>
+          <p>5 years of Data Analytics training • 300+ students taught • practical projects across Power BI, SQL, Excel and Business Intelligence.</p>
+        </div>
+        <a class="highlight-btn" href="#teaching">View Teaching Expertise ↗</a>
+      </div>
+    </section>
+
+
+    <section id="ai-analytics" class="section ai-analytics-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">05 / AI + ANALYTICS</p>
+          <h2>Modern analytics with <em>AI as a productivity layer.</em></h2>
+          <p class="section-lead">
+            I combine core BI skills with AI-assisted workflows to accelerate analysis, dashboard ideation,
+            SQL development, documentation, storytelling and practical analytics learning — while keeping
+            business logic and validation at the center.
+          </p>
+        </div>
+
+        <div class="ai-profile-grid">
+          <article class="ai-profile-card reveal">
+            <span class="ai-number">01</span>
+            <div class="ai-symbol">◈</div>
+            <h3>AI-Assisted Dashboard Design</h3>
+            <p>Use AI to brainstorm dashboard layouts, KPI structures, visual choices and executive storytelling before building the final BI solution.</p>
+          </article>
+          <article class="ai-profile-card reveal">
+            <span class="ai-number">02</span>
+            <div class="ai-symbol">⌘</div>
+            <h3>AI + SQL Development</h3>
+            <p>Use AI as a coding assistant for SQL query ideas, transformations, explanations and optimization — then validate the output against the data and business requirement.</p>
+          </article>
+          <article class="ai-profile-card reveal">
+            <span class="ai-number">03</span>
+            <div class="ai-symbol">↗</div>
+            <h3>AI-Powered Data Storytelling</h3>
+            <p>Turn dashboard metrics into clearer business narratives, analytical questions and insight summaries that stakeholders can act on.</p>
+          </article>
+          <article class="ai-profile-card reveal">
+            <span class="ai-number">04</span>
+            <div class="ai-symbol">✦</div>
+            <h3>AI for Analytics Training</h3>
+            <p>Bring AI into practical learning so students can accelerate exploration, understand analytics concepts and build projects while learning how to validate AI output.</p>
+          </article>
+          <article class="ai-profile-card reveal">
+            <span class="ai-number">05</span>
+            <div class="ai-symbol">◎</div>
+            <h3>Data-to-Insight Workflow</h3>
+            <p>Connect data extraction, transformation, modeling, visualization and insight generation into a modern analytics workflow supported by AI where useful.</p>
+          </article>
+          <article class="ai-profile-card reveal">
+            <span class="ai-number">06</span>
+            <div class="ai-symbol">✓</div>
+            <h3>Human Validation First</h3>
+            <p>AI can accelerate the work, but business context, data quality, logic checks and stakeholder requirements remain the final decision layer.</p>
+          </article>
+        </div>
+
+        <div class="ai-workflow reveal">
+          <div class="workflow-label">AI-ASSISTED ANALYTICS WORKFLOW</div>
+          <div class="workflow-steps">
+            <span><b>01</b> Business Question</span><i>→</i>
+            <span><b>02</b> Data</span><i>→</i>
+            <span><b>03</b> AI Assistance</span><i>→</i>
+            <span><b>04</b> BI Dashboard</span><i>→</i>
+            <span><b>05</b> Human Validation</span><i>→</i>
+            <span><b>06</b> Insight</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="teaching" class="section container teaching-section">
+      <div class="teaching-grid">
+        <div class="teaching-copy reveal">
+          <p class="eyebrow">06 / TRAINING</p>
+          <h2>Five years of <em>teaching analytics</em> through practical work.</h2>
+          <p>
+            Alongside industry experience, I have delivered training programs for students and professionals
+            in Business Intelligence and Data Analytics.
+          </p>
+          <div class="teaching-stats">
+            <div><strong>5</strong><span>Years Training</span></div>
+            <div><strong>300+</strong><span>Students Taught</span></div>
+            <div><strong>11</strong><span>Subjects / Areas</span></div>
+          </div>
+        </div>
+
+        <div class="learner-impact reveal">
+          <div class="learner-impact-number">300<span>+</span></div>
+          <div>
+            <p class="eyebrow">LEARNER IMPACT</p>
+            <h3>From learning concepts to building projects.</h3>
+            <p>My training approach combines concepts, hands-on dashboard development, SQL practice, real-world analytics projects and interview preparation.</p>
+          </div>
+        </div>
+        <div class="course-list reveal">
+          <div><span>01</span><b>Microsoft Power BI</b></div>
+          <div><span>02</span><b>SQL</b></div>
+          <div><span>03</span><b>Microsoft Excel</b></div>
+          <div><span>04</span><b>Qlik Sense & QlikView</b></div>
+          <div><span>05</span><b>Looker Studio</b></div>
+          <div><span>06</span><b>Dashboard Development</b></div>
+          <div><span>07</span><b>Data Visualization</b></div>
+          <div><span>08</span><b>Business Reporting</b></div>
+          <div><span>09</span><b>Marketing Analytics</b></div>
+          <div><span>10</span><b>Sales Analytics</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section dark-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">07 / EXPERIENCE</p>
+          <h2>From business reporting to <em>analytics mentoring.</em></h2>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-year">~5 YEARS</div>
+            <div class="timeline-content">
+              <span class="role-label">BUSINESS INTELLIGENCE / DATA ANALYST</span>
+              <h3>Business Intelligence & Data Analytics</h3>
+              <p class="muted">Multiple MNCs in India</p>
+              <ul>
+                <li>Designed interactive dashboards using Power BI, Qlik Sense and QlikView.</li>
+                <li>Created business reports for Sales, Marketing and Management teams.</li>
+                <li>Developed SQL queries to extract, transform and analyze business data.</li>
+                <li>Automated recurring reports and KPI dashboards.</li>
+                <li>Worked with stakeholders to gather reporting requirements.</li>
+                <li>Performed data validation and quality checks for reporting accuracy.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-year">5 YEARS</div>
+            <div class="timeline-content">
+              <span class="role-label">DATA ANALYTICS TRAINER</span>
+              <h3>Data Analytics Training & Mentoring</h3>
+              <p class="muted">Students & professionals</p>
+              <ul>
+                <li>Conducted classroom and online training sessions.</li>
+                <li>Developed course content and practical assignments.</li>
+                <li>Mentored learners through real-world analytics projects.</li>
+                <li>Guided dashboard development and SQL query writing.</li>
+                <li>Prepared students for analytics interviews and industry best practices.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements" class="section container">
+      <div class="section-heading reveal">
+        <p class="eyebrow">08 / IMPACT</p>
+        <h2>What I bring to an <em>analytics team.</em></h2>
+      </div>
+      <div class="impact-grid">
+        <div class="impact-card reveal"><strong>01</strong><h3>Decision-ready dashboards</h3><p>Interactive reporting for business performance monitoring and decision-making.</p></div>
+        <div class="impact-card reveal"><strong>02</strong><h3>Automated reporting</h3><p>Recurring business reports and KPI processes supported through BI tools and SQL.</p></div>
+        <div class="impact-card reveal"><strong>03</strong><h3>Cross-functional communication</h3><p>Requirement gathering and stakeholder collaboration across business teams.</p></div>
+        <div class="impact-card reveal"><strong>04</strong><h3>300+ learners taught</h3><p>Five years of practical Data Analytics training for students and professionals through projects, mentoring and interview preparation.</p></div><div class="impact-card reveal"><strong>05</strong><h3>Modern AI-assisted workflow</h3><p>Combining core analytics skills with AI-assisted ideation, development, storytelling and learning while keeping validation human-led.</p></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="container contact-inner reveal">
+        <p class="eyebrow">09 / LET'S CONNECT</p>
+        <h2>Have a data question?<br><em>Let's turn it into an insight.</em></h2>
+        <p class="contact-note">Replace the placeholder contact details below with the information from your final resume.</p>
+        <div class="contact-links">
+          <a class="email-link" href="mailto:Vinay.g8500@gmail.com">✉ Vinay.g8500@gmail.com ↗</a>
+          <a href="#" aria-label="LinkedIn profile">LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Vinay</span>
+      <span>Business Intelligence • Data Analytics • Training</span>
+    </div>
+  </footer>
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const menuButton = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector(".nav-links");
+
+  menuButton?.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => navLinks.classList.remove("open"));
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Smooth active navigation state
+  const sections = document.querySelectorAll("main section[id]");
+  const links = document.querySelectorAll(".nav-links a");
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(link => link.classList.remove("active"));
+        const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+        active?.classList.add("active");
+      }
+    });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+
+  sections.forEach(section => sectionObserver.observe(section));
+});
+
+</script>
+</body>
+</html>
